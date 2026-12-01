@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ally Scott - Cyber Pairing Portal</title>
+    <style>
+        /* Cyberpunk / Hacker Theme Variables */
+        :root {
+            --bg-color: #050801;
+            --card-bg: #0d131a;
+            --neon-green: #00ff66;
+            --neon-blue: #00f0ff;
+            --text-gray: #8a99ad;
+            --border-color: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background-image: radial-gradient(#00ff6615 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* Terminal Style Card */
+        .cyber-card {
+            background: var(--card-bg);
+            border: 1px solid var(--neon-green);
+            border-radius: 8px;
+            padding: 30px 25px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 0 25px rgba(0, 255, 102, 0.15);
+            position: relative;
+        }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .dots {
+            display: flex;
+            gap: 6px;
+            margin-right: 15px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background-color: #ff5f56; }
+        .dot-yellow { background-color: #ffbd2e; }
+        .dot-green { background-color: #27c93f; }
+
+        .title-text {
+            color: var(--neon-green);
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Content Styling */
+        h1 {
+            color: var(--neon-blue);
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+        }
+
+        p.subtitle {
+            color: var(--text-gray);
+            font-size: 12px;
+            text-align: center;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        /* Form Controls */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            color: var(--neon-green);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            background: #05080c;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--neon-green);
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.3);
+        }
+
+        .btn-cyber {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--neon-green);
+            border-radius: 4px;
+            background: rgba(0, 255, 102, 0.05);
+            color: var(--neon-green);
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-cyber:hover {
+            background: var(--neon-green);
+            color: #000000;
+            box-shadow: 0 0 15px rgba(0, 255, 102, 0.5);
+        }
+
+        .btn-cyber:disabled {
+            border-color: var(--border-color);
+            color: var(--text-gray);
+            background: transparent;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Output Box */
+        .result-box {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #05080c;
+            border: 1px dashed var(--neon-blue);
+            border-radius: 4px;
+            text-align: center;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .code-title {
+            font-size: 11px;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .code-display {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--neon-blue);
+            letter-spacing: 6px;
+            margin: 12px 0;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+        }
+
+        .btn-copy {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--neon-blue);
+            border-radius: 4px;
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--neon-blue);
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-copy:hover {
+            background: var(--neon-blue);
+            color: #000000;
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+        }
+
+        .instructions {
+            font-size: 11px;
+            color: var(--text-gray);
+            margin-top: 12px;
+            line-height: 1.4;
+        }
+
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 10px;
+            color: var(--text-gray);
+            letter-spacing: 2px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cyber-card">
+        <!-- Terminal Header -->
+        <div class="terminal-header">
+            <div class="dots">
+                <div class="dot dot-red"></div>
+                <div class="dot dot-yellow"></div>
+                <div class="dot dot-green"></div>
+            </div>
+            <div class="title-text">ROOT@ALLY-SCOTT-SEC:~#</div>
+        </div>
+
+        <!-- Body Content -->
+        <h1>ALLY SCOTT</h1>
+        <p class="subtitle">ENTER TARGET PHONE NUMBER TO INITIALIZE PAIRING SESSION</p>
+
+        <div class="input-group">
+            <label for="phone">PHONE NUMBER (WITH COUNTRY CODE)</label>
+            <input type="text" id="phone" placeholder="e.g. 2557XXXXXXXX" autocomplete="off" />
+        </div>
+
+        <button id="submitBtn" class="btn-cyber" onclick="requestPairingCode()">GENERATE PAIRING CODE</button>
+
+        <!-- Result Box -->
+        <div id="resultBox" class="result-box">
+            <div class="code-title">AUTHORIZATION KEY</div>
+            <div id="codeDisplay" class="code-display">------</div>
+            <button class="btn-copy" onclick="copyCode()">📋 COPY PAIRING CODE</button>
+            <p class="instructions">📲 Open WhatsApp ➔ Linked Devices ➔ Link with phone number ➔ Paste key above.</p>
+        </div>
+
+        <div class="footer">
+            POWERED BY ALLY SCOTT SYSTEM v2.0
+        </div>
+    </div>
+
+    <script>
+        async function requestPairingCode() {
+            const phoneInput = document.getElementById('phone');
+            const phone = phoneInput.value.trim();
+            const btn = document.getElementById('submitBtn');
+            const resultBox = document.getElementById('resultBox');
+            const codeDisplay = document.getElementById('codeDisplay');
+
+            if (!phone) {
+                alert('⚠️ Access Denied: Please provide a valid phone number!');
+                return;
+            }
+
+            btn.innerText = 'AUTHENTICATING... ⏳';
+            btn.disabled = true;
+
+            try {
+                const response = await fetch('/api/pair', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone: phone })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    codeDisplay.innerText = data.code;
+                    resultBox.style.display = 'block';
+                } else {
+                    alert('⚠️ System Message: ' + (data.error || 'Failed to generate code.'));
+                }
+            } catch (err) {
+                alert('❌ Server Connection Failed! Ensure backend is running.');
+            } finally {
+                btn.innerText = 'GENERATE PAIRING CODE';
+                btn.disabled = false;
+            }
+        }
+
+        function copyCode() {
+            const codeText = document.getElementById('codeDisplay').innerText;
+            if (codeText === '------') return;
+
+            navigator.clipboard.writeText(codeText).then(() => {
+                alert('✅ Pairing code copied to clipboard!');
+            }).catch(() => {
+                alert('Copy failed, please highlight and copy manually.');
+            });
+        }
+    </script>
+
+</body>
+</html>
