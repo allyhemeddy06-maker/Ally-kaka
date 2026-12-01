@@ -21,7 +21,7 @@ app.use(express.urlencoded({ extended: true }));
 // ==========================================
 const settings = {
     botName: "ALLY SCOTT - VIPER SEC-BOT",
-    ownerNumber: "255629308154", // Weka namba yako bila '+'
+    ownerNumber: "255602945578", // Weka namba yako bila '+'
     antiLink: true,
     antiSpam: true,
     antiDelete: true,
